@@ -1,0 +1,15 @@
+name: lint-notes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint notes
+        run: python3 scripts/lint_notes.py
