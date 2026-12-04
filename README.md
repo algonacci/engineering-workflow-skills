@@ -11,6 +11,7 @@ Portable, provider-neutral workflow skills for AI coding agents and developers.
 | [cross-repo-contract-parity](skills/cross-repo-contract-parity/SKILL.md) | Comparing API contracts across sibling repositories or clients |
 | [knowledge-capture](skills/knowledge-capture/SKILL.md) | Deciding what operational knowledge to record and where |
 | [repo-closeout](skills/repo-closeout/SKILL.md) | Reviewing, committing, pushing and proving repository closeout |
+| [second-brain](skills/second-brain/SKILL.md) | Creating and maintaining a private knowledge-base repository: dated filenames, 400-line limit, README indexes, linter and bootstrap template |
 | [spec-first](skills/spec-first/SKILL.md) | Turning product intent into a reviewed specification before code |
 
 Each skill is self-contained and uses placeholders such as

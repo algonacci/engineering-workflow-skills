@@ -1,0 +1,14 @@
+#!/bin/sh
+# Reject commits that break the note conventions. Enable once per clone:
+#   git config core.hooksPath .githooks
+# Windows can expose a python3 Store stub that fails to run; take the first
+# interpreter that actually starts.
+PY=
+for c in python3 python py; do
+  command -v "$c" >/dev/null 2>&1 && "$c" -c '' >/dev/null 2>&1 && { PY=$c; break; }
+done
+[ -z "$PY" ] && { echo "pre-commit: Python is required." >&2; exit 1; }
+"$PY" "$(git rev-parse --show-toplevel)/scripts/lint_notes.py" --errors || {
+  echo "pre-commit: fix the validation errors above, then commit again." >&2
+  exit 1
+}
